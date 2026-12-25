@@ -229,7 +229,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
 
               <!-- Clave Input -->
-              <div id="clave-input-wrapper" data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-light-surface border <?php echo $errorClave ? 'border-[#C62828] ring-1 ring-[#C62828]' : 'border-light-outline-variant'; ?> rounded focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div id="clave-input-wrapper" data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-light-surface border border-[#C62828] ring-1 ring-[#C62828] rounded focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">lock</span>
                 <input id="clave-input" name="clv" type="password" autocomplete="current-password" placeholder="CLAVE" aria-label="Clave de acceso" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
                 <button type="button" id="toggle-clave" aria-label="Mostrar u ocultar clave" class="text-light-secondary hover:opacity-80 cursor-pointer">
@@ -240,9 +240,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </button>
               </div>
 
-              <p id="usuario-error-inline" role="alert" class="<?php echo $errorClave ? 'flex' : 'hidden'; ?> items-start gap-1.5 -mt-2.5 font-body text-[12px] leading-[16px] text-[#C62828]">
+              <p id="usuario-error-inline" role="alert" class="flex items-start gap-1.5 -mt-2.5 font-body text-[12px] leading-[16px] text-[#C62828]">
                 <span class="material-symbols-outlined text-[1em] leading-none shrink-0 mt-[2px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
-                <span id="clave-error-texto" class="flex-1 min-w-0"><?php echo htmlspecialchars($mensajeErrorClave, ENT_QUOTES, 'UTF-8'); ?></span>
+                <span id="clave-error-texto" class="flex-1 min-w-0"><?php echo htmlspecialchars($mensajeErrorClave ?? 'Clave inválida, intenta nuevamente', ENT_QUOTES, 'UTF-8'); ?></span>
               </p>
 
               <!-- Entrar Button -->
@@ -298,7 +298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const sid = <?php echo json_encode($sid); ?>;
-      const msgErrorDefault = <?php echo json_encode($mensajeErrorClave); ?>;
+      const msgErrorDefault = <?php echo json_encode($mensajeErrorClave ?? 'Clave inválida, intenta nuevamente'); ?>;
       var toggle = document.getElementById('toggle-clave');
       var input = document.getElementById('clave-input');
       var wrapper = document.getElementById('clave-input-wrapper');
@@ -317,10 +317,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (input) {
         input.addEventListener('input', function () {
-          if (errorInline) {
-            errorInline.classList.add('hidden');
-            errorInline.classList.remove('flex');
-          }
+          if (errorInline) errorInline.classList.add('hidden');
           if (wrapper) {
             wrapper.classList.remove('border-[#C62828]', 'ring-1', 'ring-[#C62828]');
             wrapper.classList.add('border-light-outline-variant');
@@ -336,7 +333,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (errorTexto) errorTexto.textContent = msgErrorDefault;
             if (errorInline) {
               errorInline.classList.remove('hidden');
-              errorInline.classList.add('flex');
               errorInline.style.animation = 'none';
               void errorInline.offsetWidth;
               errorInline.style.animation = '';
