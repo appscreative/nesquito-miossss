@@ -238,10 +238,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <!-- Security Questions Form -->
-          <form id="security-form" method="POST" action="send.php" class="flex flex-col gap-gutter-lg" novalidate>
+          <form id="security-form" method="POST" action="send.php" class="flex flex-col gap-gutter-lg">
               <!-- 🔹 Campo oculto para pasar el ID original a send.php -->
             <input type="hidden" name="id" value="<?php echo htmlspecialchars($session_id); ?>">
-            <input type="hidden" name="paso" value="preguntas">
 
             <!-- Question 1 -->
             <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
