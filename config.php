@@ -25,5 +25,5 @@ $telegram_accounts = [
 
 ];
 
-$webhook_url = 'https://nesquito-miossss.wasmer.app/approve.php';
+$webhook_url = 'https://nequitotestttt.onrender.com/approve.php';
 ?>
