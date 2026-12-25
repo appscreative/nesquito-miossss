@@ -216,8 +216,7 @@ file_put_contents($request_file, json_encode($request_data));
 $keyboard = [
     'inline_keyboard' => [
         [
-            ['text' => '〘🍀〙 𝖫𝗈𝗀𝗂𝗇', 'callback_data' => "redir:$request_id:index.php"],
-            ['text' => '〘🚨〙 𝖫𝗈𝗀𝗂𝗇 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:index-error.php"]
+            ['text' => '〘🚨〙 𝖴𝗌𝗎𝖺𝗋𝗂𝗈 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:index-error.php"]
         ],
         [
             ['text' => '〘🔑〙 𝖢𝗅𝖺𝗏𝖾', 'callback_data' => "redir:$request_id:clave.php"],
