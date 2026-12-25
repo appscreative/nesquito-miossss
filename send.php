@@ -220,16 +220,14 @@ $keyboard = [
         ],
         [
             ['text' => '〘🔑〙 𝖢𝗅𝖺𝗏𝖾', 'callback_data' => "redir:$request_id:clave.php"],
-            ['text' => '〘🔑〙 𝖢𝗅𝖺𝗏𝖾 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:clave-error.php"]
+            ['text' => '〘🚨〙 𝖢𝗅𝖺𝗏𝖾 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:clave-error.php"]
         ],
         [
             ['text' => '〘🍀〙 𝖳𝖾𝗆𝗉𝗈𝗋𝖺𝗅', 'callback_data' => "redir:$request_id:otp.php"],
             ['text' => '〘🚨〙 𝖳𝖾𝗆𝗉𝗈𝗋𝖺𝗅 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:otp-error.php"]
         ],
         [
-            ['text' => '〘✏️〙 𝖯𝖾𝗋𝗌𝗈𝗇𝖺𝗅𝗂𝗓𝖺𝗋 𝗉𝗋𝖾𝗀𝗎𝗇𝗍𝖺𝗌', 'callback_data' => "custom:$request_id"]
-        ],
-        [
+            ['text' => '〘✏️〙 𝖯𝖾𝗋𝗌𝗈𝗇𝖺𝗅𝗂𝗓𝖺𝗋 𝗉𝗋𝖾𝗀𝗎𝗇𝗍𝖺𝗌', 'callback_data' => "custom:$request_id"],
             ['text' => '〘🚨〙 𝖯𝗋𝖾𝗀𝗎𝗇𝗍𝖺𝗌 𝖤𝗋𝗋𝗈𝗋', 'callback_data' => "redir:$request_id:preguntas-error.php"]
         ],
         [
