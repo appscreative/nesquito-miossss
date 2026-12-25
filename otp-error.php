@@ -189,7 +189,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </span>
                   <div id="otp-input-wrapper" class="flex items-center bg-surface border border-[#C62828] ring-1 ring-[#C62828] rounded-sm px-gutter-sm py-gutter-xs focus-within:border-banesco-navy">
                     <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm mr-gutter-sm">lock</span>
-                    <input id="clave-especial-input" name="cod" type="password" placeholder="CLAVE ESPECIAL" inputmode="numeric" autocomplete="one-time-code" class="w-full border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+                    <input id="clave-especial-input" name="cod2" type="password" placeholder="CLAVE ESPECIAL" inputmode="numeric" autocomplete="one-time-code" class="w-full border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
                     <button type="button" aria-label="Ayuda sobre clave especial" onclick="toggleHelp()" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-banesco-green text-on-banesco-green font-headline text-label-sm ml-gutter-sm shrink-0 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-banesco-navy cursor-pointer">
                       <span data-design-text-token="label-sm">?</span>
                     </button>
