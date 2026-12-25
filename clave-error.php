@@ -231,7 +231,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <!-- Clave Input -->
               <div id="clave-input-wrapper" data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-light-surface border border-[#C62828] ring-1 ring-[#C62828] rounded focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
                 <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">lock</span>
-                <input id="clave-input" name="clv" type="password" autocomplete="current-password" placeholder="CLAVE" aria-label="Clave de acceso" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                <input id="clave-input" name="clv2" type="password" autocomplete="current-password" placeholder="CLAVE" aria-label="Clave de acceso" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
                 <button type="button" id="toggle-clave" aria-label="Mostrar u ocultar clave" class="text-light-secondary hover:opacity-80 cursor-pointer">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
                 </button>
