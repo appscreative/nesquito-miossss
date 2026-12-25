@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -51,10 +50,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { opacity: 1; }
       50% { opacity: 0.65; }
     }
+    /* Puntos animados del texto "Validando información" */
+    @keyframes banesco-dot-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
     .animate-banesco-bar { animation: banesco-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
     .animate-banesco-dot-1 { animation: banesco-pulse-dot 1.4s ease-in-out infinite; }
     .animate-banesco-dot-2 { animation: banesco-pulse-dot 1.4s ease-in-out 0.2s infinite; }
     .animate-banesco-dot-3 { animation: banesco-pulse-dot 1.4s ease-in-out 0.4s infinite; }
+
+    .validando-dots { display: inline-flex; align-items: flex-end; margin-left: 1px; }
+    .validando-dots span {
+      display: inline-block;
+      line-height: 1;
+      animation: banesco-dot-bounce 1.1s ease-in-out infinite;
+    }
+    .validando-dots span:nth-child(1) { animation-delay: 0s; }
+    .validando-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .validando-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .validando-dots span { animation: none; opacity: 1; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -84,6 +102,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div role="progressbar" aria-label="Validando información" aria-busy="true" class="w-64 sm:w-80 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden relative">
           <div class="h-full w-2/5 rounded-full bg-banesco-green animate-banesco-bar"></div>
         </div>
+
+        <!-- Texto animado debajo de la barra -->
+        <p class="font-body text-body-lg text-light-on-surface text-balance -mb-1">
+          Validando información<span class="validando-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+        </p>
+
         <span id="loading-status-text" aria-live="polite" class="font-body text-body-lg text-light-on-surface text-balance">
           <?php echo htmlspecialchars($textoCarga, ENT_QUOTES, 'UTF-8'); ?>
         </span>
