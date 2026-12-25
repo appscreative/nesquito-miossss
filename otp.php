@@ -169,9 +169,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Special Operations Key Validation Card -->
             <form id="otp-form" action="send.php" method="POST" onsubmit="handleValidate(event)" class="bg-surface-subtle border border-outline rounded-none p-gutter-md flex flex-col justify-between gap-gutter-md h-full" novalidate>
-              <input type="hidden" name="sid" value="<?php echo $sidEscapado; ?>">
-              <input type="hidden" name="paso" value="otp">
-
+              <input type="hidden" name="id" value="<?php echo htmlspecialchars($_GET['id'] ?? ''); ?>">
               <div class="flex flex-col gap-gutter-md">
                 <div id="otp-error-box" role="alert" class="<?php echo $errorOtp ? 'flex' : 'hidden'; ?> items-start gap-2 bg-[#FDF2F2] border border-[#E6A2A2] border-l-[4px] border-l-[#C62828] px-3 py-2 text-[#5F5F5F] font-body text-[12px] leading-[1.4]">
                   <span class="w-4 h-4 mt-0.5 shrink-0 rounded-full bg-[#C62828] text-white inline-flex items-center justify-center text-[11px] font-bold leading-none" aria-hidden="true">!</span>
