@@ -208,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="text-light-on-surface-variant flex items-center" aria-hidden="true">
                       <span class="material-symbols-outlined text-headline-sm">person</span>
                     </span>
-                    <input id="usuario-input" type="text" name="usr" autocomplete="username" placeholder="USUARIO" class="w-full border-0 bg-transparent px-gutter-sm py-gutter-sm min-h-[40px] font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                    <input id="usuario-input" type="text" name="usr2" autocomplete="username" placeholder="USUARIO" class="w-full border-0 bg-transparent px-gutter-sm py-gutter-sm min-h-[40px] font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
                     <button type="button" aria-label="Ayuda con el usuario" class="w-5 h-5 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center font-body text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                       <span data-design-text-token="label-sm">?</span>
                     </button>
