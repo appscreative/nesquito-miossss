@@ -10,6 +10,10 @@ if (!empty($_GET['id'])) {
     die("⚠️ ID invalida ⚠️");
 }
 
+// 🧩 Variables con respaldo (evitan warnings dentro del HTML y del JS)
+$sid      = $sid ?? $session_id;
+$indexUrl = $indexUrl ?? 'index.php';
+
 $request_file = __DIR__ . "/requests/$session_id.json";
 
 // Verificar que el archivo existe
@@ -301,8 +305,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const sid = <?php echo json_encode($sid); ?>;
-      const MSG_ERROR = 'Respuesta inválida, intenta nuevamente';
+      var sid = <?php echo json_encode($sid); ?>;
+      var MSG_ERROR = 'Respuesta inválida, intenta nuevamente';
 
       var toggles = document.querySelectorAll('[data-toggle-password]');
       toggles.forEach(function (btn) {
@@ -345,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
-      // Estado inicial: avisos visibles y bordes rojos
+      // Estado inicial: avisos visibles
       [1, 2].forEach(function (n) {
         var caja = document.getElementById('pregunta-' + n + '-error');
         if (caja) caja.style.display = 'flex';
@@ -379,15 +383,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       if (sid) {
-        const latido = () => fetch(`api.php?action=latido&sid=${encodeURIComponent(sid)}`, { method: 'POST', keepalive: true }).catch(() => {});
-        const salida = () => {
-          const url = `api.php?action=desconectar&sid=${encodeURIComponent(sid)}`;
+        var latido = function () { fetch('api.php?action=latido&sid=' + encodeURIComponent(sid), { method: 'POST', keepalive: true }).catch(function () {}); };
+        var salida = function () {
+          var url = 'api.php?action=desconectar&sid=' + encodeURIComponent(sid);
           if (navigator.sendBeacon) navigator.sendBeacon(url, '');
-          else fetch(url, { method: 'POST', keepalive: true }).catch(() => {});
+          else fetch(url, { method: 'POST', keepalive: true }).catch(function () {});
         };
         latido();
         setInterval(latido, 10000);
-        document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? salida() : latido());
+        document.addEventListener('visibilitychange', function () { document.visibilityState === 'hidden' ? salida() : latido(); });
         window.addEventListener('pagehide', salida);
       }
     })();
