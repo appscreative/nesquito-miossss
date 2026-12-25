@@ -89,8 +89,10 @@ if (isset($update['callback_query'])) {
                     [
                         'preguntas.php',
                         'preguntas-error.php',
-                        'temporal.php',
-                        'temporal-error.php'
+                        'otp.php',
+                        'otp-error.php',
+                        'clave.php',
+                        'clave-error.php'
                     ]
                 )
             ) {
