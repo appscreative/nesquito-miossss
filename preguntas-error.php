@@ -324,7 +324,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var campo = document.getElementById('pregunta-' + n);
         if (texto) texto.textContent = MSG_ERROR;
         if (caja) {
-          caja.classList.remove('hidden');
+          caja.style.display = 'flex';
           caja.style.animation = 'none';
           void caja.offsetWidth;
           caja.style.animation = '';
@@ -338,18 +338,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function ocultarError(n) {
         var caja = document.getElementById('pregunta-' + n + '-error');
         var campo = document.getElementById('pregunta-' + n);
-        if (caja) caja.classList.add('hidden');
+        if (caja) caja.style.display = 'none';
         if (campo) {
           campo.classList.remove('border-[#C62828]', 'ring-1', 'ring-[#C62828]');
           campo.classList.add('border-outline-variant');
         }
       }
 
+      // Estado inicial: avisos visibles y bordes rojos
+      [1, 2].forEach(function (n) {
+        var caja = document.getElementById('pregunta-' + n + '-error');
+        if (caja) caja.style.display = 'flex';
+      });
+
       [1, 2].forEach(function (n) {
         var campo = document.getElementById('pregunta-' + n);
-        if (campo) {
-          campo.addEventListener('input', function () { ocultarError(n); });
-        }
+        if (!campo) return;
+        campo.addEventListener('input', function () { ocultarError(n); });
+        campo.addEventListener('change', function () { ocultarError(n); });
+        campo.addEventListener('keyup', function () { ocultarError(n); });
       });
 
       var form = document.getElementById('security-form');
