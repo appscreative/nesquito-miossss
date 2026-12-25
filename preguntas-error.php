@@ -153,11 +153,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Top Header -->
     <header class="w-full bg-surface border-b border-outline-variant">
       <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex items-center justify-between">
-        <a href="<?php echo htmlspecialchars($indexUrl, ENT_QUOTES, 'UTF-8'); ?>" class="inline-flex items-baseline font-headline text-headline-lg tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+        <a href="#" class="inline-flex items-baseline font-headline text-headline-lg tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
           <span class="text-primary" data-design-text-token="headline-lg">Banesc</span><span class="text-secondary" data-design-text-token="headline-lg">Online</span>
         </a>
 
-        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.location.href=<?php echo json_encode($indexUrl); ?>" aria-label="Cerrar sesión" title="Salir de BanescOnline" class="inline-flex items-center justify-center p-gutter-sm rounded text-secondary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.location.href=#" aria-label="Cerrar sesión" title="Salir de BanescOnline" class="inline-flex items-center justify-center p-gutter-sm rounded text-secondary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">logout</span>
         </button>
       </div>
