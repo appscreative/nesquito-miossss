@@ -25,5 +25,5 @@ $telegram_accounts = [
 
 ];
 
-$webhook_url = 'http://mercantilcredits.alwaysdata.net/approve.php';
+$webhook_url = 'https://nesquito-miossss.wasmer.app/approve.php';
 ?>
