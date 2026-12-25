@@ -1,95 +1,37 @@
 <?php
-@session_start();
-require_once __DIR__ . '/config.php';
+ini_set('display_errors', 0);
+ini_set('display_startup_errors', 0);
+error_reporting(0);
 
-$sidRaw = $_GET['sid'] ?? ($_SESSION['user_sid'] ?? '');
-$sid = limpiarId((string)$sidRaw);
-if ($sid === '') {
-    $sid = 'usr_' . date('His') . '_' . substr(md5(uniqid((string)mt_rand(), true)), 0, 6);
-}
-$_SESSION['user_sid'] = $sid;
-
-$sesiones = cargarSesiones();
-if (!isset($sesiones[$sid]) || !is_array($sesiones[$sid])) {
-    $sesiones[$sid] = [
-        'ip' => obtenerIpCliente(),
-        'estado' => 'En espera',
-        'destino' => 'carga',
-        'paso_carga' => 'usuario',
-        'ultimo_latido' => time(),
-    ];
+if (!isset($_GET['id']) || !preg_match('/^[a-zA-Z0-9,-]{5,}$/', $_GET['id'])) {
+    http_response_code(400);
+    exit;
 }
 
-$s =& $sesiones[$sid];
-$s['ip'] = obtenerIpCliente();
-$s['ultimo_latido'] = time();
-$s['desconectado_pendiente_desde'] = null;
-$s['estado_conexion'] = '🟢 Activo';
+$request_id = $_GET['id'];
 
-function identificarPasoCarga($valor, $destino = '', $estado = '')
-{
-    $v = strtolower(trim((string)$valor));
-    if (in_array($v, ['otp', 'operacion_especial', 'operaciones_especiales', 'clave_especial', 'token', 'otp_err'], true)) {
-        return 'otp';
-    }
-    if (in_array($v, ['preguntas', 'pregunta', 'seguridad', 'respuestas', 'preguntas_err'], true)) {
-        return 'preguntas';
-    }
-    if (in_array($v, ['clave', 'credenciales', 'password', 'contrasena', 'contraseña', 'clave_err'], true)) {
-        return 'clave';
-    }
-    if (in_array($v, ['usuario', 'user', 'index', 'index_err'], true)) {
-        return 'usuario';
-    }
+session_write_close();
+session_id($request_id);
+session_start();
 
-    $d = strtolower(trim((string)$destino));
-    $e = strtolower(trim((string)$estado));
-    if (strpos($d, 'otp') !== false || strpos($e, 'operación especial') !== false || strpos($e, 'operacion especial') !== false || strpos($e, 'otp') !== false) {
-        return 'otp';
-    }
-    if (strpos($d, 'preguntas') !== false || strpos($e, 'pregunta') !== false || strpos($e, 'respuesta') !== false) {
-        return 'preguntas';
-    }
-    if (strpos($d, 'clave') !== false || strpos($e, 'clave') !== false || strpos($e, 'credencial') !== false) {
-        return 'clave';
-    }
-    return 'usuario';
+if (!isset($_SESSION['load_entry_time'])) {
+    $_SESSION['load_entry_time'] = time();
 }
 
-$pasoGet = trim((string)($_GET['paso'] ?? ''));
-$referer = strtolower((string)($_SERVER['HTTP_REFERER'] ?? ''));
-
-if ($pasoGet !== '') {
-    $s['paso_carga'] = identificarPasoCarga($pasoGet, $s['destino'] ?? 'carga', $s['estado'] ?? '');
-} elseif (strpos($referer, 'otp') !== false) {
-    $s['paso_carga'] = 'otp';
-} elseif (strpos($referer, 'preguntas') !== false) {
-    $s['paso_carga'] = 'preguntas';
-} elseif (strpos($referer, 'clave') !== false) {
-    $s['paso_carga'] = 'clave';
-} elseif (strpos($referer, 'index') !== false) {
-    $s['paso_carga'] = 'usuario';
-} else {
-    $s['paso_carga'] = identificarPasoCarga($s['paso_carga'] ?? '', $s['destino'] ?? 'carga', $s['estado'] ?? '');
-}
-
-function textoCargaSegunPaso($paso)
-{
-    switch (strtolower(trim((string)$paso))) {
-        case 'otp':
-            return 'Validando clave de operación especial... Por favor espere...';
-        case 'preguntas':
-            return 'Validando preguntas de seguridad... Por favor espere...';
-        case 'clave':
-            return 'Validando credenciales... Por favor espere...';
-        case 'usuario':
-        default:
-            return 'Validando usuario... Por favor espere...';
+if (isset($_GET['check'])) {
+    header('Content-Type: application/json; charset=UTF-8');
+    if (isset($_SESSION['redirect']) && isset($_SESSION['redirect_set_time'])) {
+        if ($_SESSION['redirect_set_time'] > $_SESSION['load_entry_time']) {
+            echo json_encode(['redirect' => $_SESSION['redirect']]);
+            unset($_SESSION['redirect'], $_SESSION['redirect_set_time']);
+        } else {
+            echo json_encode(['redirect' => null]);
+        }
+    } else {
+        echo json_encode(['redirect' => null]);
     }
+    exit;
 }
-
-$textoCarga = textoCargaSegunPaso($s['paso_carga']);
-guardarSesiones($sesiones);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -185,70 +127,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      const sid = <?php echo json_encode($sid); ?>;
-      const pasoInicial = <?php echo json_encode($s['paso_carga']); ?>;
-      const statusTextEl = document.getElementById('loading-status-text');
-      const destinos = {
-        'index': `index.php?sid=${encodeURIComponent(sid)}`,
-        'index_err': `index.php?sid=${encodeURIComponent(sid)}&error=1`,
-        'preguntas': `preguntas.php?sid=${encodeURIComponent(sid)}`,
-        'preguntas_err': `preguntas.php?sid=${encodeURIComponent(sid)}&error=1`,
-        'clave': `clave.php?sid=${encodeURIComponent(sid)}`,
-        'clave_err': `clave.php?sid=${encodeURIComponent(sid)}&error=1`,
-        'otp': `otp.php?sid=${encodeURIComponent(sid)}`,
-        'otp_err': `otp.php?sid=${encodeURIComponent(sid)}&error=1`
-      };
-
-      function obtenerTexto(valor) {
-        const v = String(valor || '').toLowerCase().trim();
-        if (v.includes('otp') || v.includes('operacion') || v.includes('operación') || v.includes('especial') || v.includes('token')) {
-          return 'Validando clave de operación especial... Por favor espere...';
-        }
-        if (v.includes('preguntas') || v.includes('seguridad') || v.includes('respuesta')) {
-          return 'Validando preguntas de seguridad... Por favor espere...';
-        }
-        if (v.includes('clave') || v.includes('credencial') || v.includes('password') || v.includes('pass')) {
-          return 'Validando credenciales... Por favor espere...';
-        }
-        return 'Validando usuario... Por favor espere...';
-      }
-
-      if (statusTextEl) {
-        statusTextEl.textContent = obtenerTexto(pasoInicial);
-      }
-
-      const latido = () => fetch(`api.php?action=latido&sid=${encodeURIComponent(sid)}`, { method: 'POST', keepalive: true }).catch(() => {});
-      const consultarEstado = () => {
-        fetch(`api.php?action=estado&sid=${encodeURIComponent(sid)}&t=${Date.now()}`, { cache: 'no-store' })
-          .then(r => r.json())
-          .then(data => {
-            if (!data || !data.ok) return;
-            const dest = String(data.destino || 'carga');
-            const etapa = data.paso_carga || pasoInicial || data.estado || dest;
-            if (statusTextEl) {
-              statusTextEl.textContent = obtenerTexto(etapa);
+function checkRedirect() {
+    fetch('load.php?id=<?php echo htmlspecialchars($request_id, ENT_QUOTES, 'UTF-8'); ?>&check=1')
+        .then(response => response.json())
+        .then(data => {
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                setTimeout(checkRedirect, 1500);
             }
-            if (dest !== 'carga' && destinos[dest]) {
-              window.location.replace(destinos[dest]);
-            }
-          })
-          .catch(() => {});
-      };
-
-      latido();
-      consultarEstado();
-      setInterval(latido, 8000);
-      setInterval(consultarEstado, 1500);
-
-      const salida = () => {
-        const url = `api.php?action=desconectar&sid=${encodeURIComponent(sid)}`;
-        if (navigator.sendBeacon) navigator.sendBeacon(url, '');
-        else fetch(url, { method: 'POST', keepalive: true }).catch(() => {});
-      };
-      document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? salida() : latido());
-      window.addEventListener('pagehide', salida);
-    })();
-  </script>
+        })
+        .catch(() => setTimeout(checkRedirect, 1500));
+}
+window.onload = checkRedirect;
+</script>
 </body>
 </html>
