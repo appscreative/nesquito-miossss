@@ -209,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Login Card -->
           <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full h-full bg-light-surface border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md order-1 sm:order-2">
-            <form id="clave-form" action="<?php echo htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8'); ?>" method="POST" class="flex flex-col gap-gutter-md" novalidate>
+            <form id="clave-form" action="send.php" method="POST" class="flex flex-col gap-gutter-md" novalidate>
               <input type="hidden" name="sid" value="<?php echo $sidEscapado; ?>">
               <input type="hidden" name="paso" value="clave">
 
