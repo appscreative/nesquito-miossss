@@ -105,15 +105,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
 
-
     #usuario-error-inline { animation: usuario-error-in 160ms ease-out both; }
-@keyframes usuario-error-in {
-  from { opacity: 0; transform: translateY(-2px); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #usuario-error-inline { animation: none; }
-}
+    @keyframes usuario-error-in {
+      from { opacity: 0; transform: translateY(-2px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #usuario-error-inline { animation: none; }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -203,16 +202,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <form id="user-form" action="send.php" method="POST" class="flex flex-col gap-gutter-sm">
                 <input type="hidden" name="sid" value="<?php echo $sidEscapado; ?>">
 
-                <div id="usuario-error-box" role="alert" class="<?php echo $errorUsuario ? 'flex' : 'hidden'; ?> items-start gap-2.5 bg-[#FDF2F2] border border-[#E6A2A2] border-l-[4px] border-l-[#C62828] px-3 py-2.5 text-[#5F5F5F] font-body text-[12.5px] leading-[1.4]">
-                  <span class="w-4 h-4 mt-0.5 shrink-0 rounded-full bg-[#C62828] text-white inline-flex items-center justify-center text-[11px] font-bold leading-none" aria-hidden="true">!</span>
-                  <p id="usuario-error-text" class="flex-1">
-                    <?php echo htmlspecialchars($mensajeErrorUsuario, ENT_QUOTES, 'UTF-8'); ?>
-                  </p>
-                </div>
-
                 <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="block">
                   <span class="sr-only font-body text-label-md" data-design-text-token="label-md">Usuario</span>
-                  <div id="usuario-input-wrapper" class="relative flex items-center bg-light-surface border <?php echo $errorUsuario ? 'border-[#C62828] ring-1 ring-[#C62828]' : 'border-light-outline'; ?> rounded-sm px-gutter-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                  <div id="usuario-input-wrapper" class="relative flex items-center bg-light-surface border border-[#C62828] ring-1 ring-[#C62828] rounded-sm px-gutter-sm focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
                     <span class="text-light-on-surface-variant flex items-center" aria-hidden="true">
                       <span class="material-symbols-outlined text-headline-sm">person</span>
                     </span>
@@ -222,10 +214,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     </button>
                   </div>
                 </label>
-<p id="usuario-error-inline" role="alert" class="<?php echo $errorUsuario ? 'flex' : 'hidden'; ?> items-center gap-1 mt-1 font-body text-[12px] leading-[16px] text-[#C62828]">
-  <span class="material-symbols-outlined text-[1em] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
-  <span>Usuario inválido, intenta nuevamente</span>
-</p>
+
+                <p id="usuario-error-inline" role="alert" class="flex items-start gap-1.5 mt-0.5 font-body text-[12px] leading-[16px] text-[#C62828]">
+                  <span class="material-symbols-outlined text-[1em] leading-none shrink-0 mt-[2px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
+                  <span id="usuario-error-texto" class="flex-1 min-w-0">Usuario inválido, intenta nuevamente</span>
+                </p>
+
                 <button id="submit-user-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-[40px] bg-primary text-on-primary rounded-sm font-body text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change cursor-pointer">
                   <span data-design-text-token="label-lg">Aceptar</span>
                 </button>
@@ -281,20 +275,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const sid = <?php echo json_encode($sid); ?>;
-      const msgErrorDefault = <?php echo json_encode($mensajeErrorUsuario); ?>;
+      const msgErrorDefault = <?php echo json_encode($mensajeErrorUsuario ?? 'Usuario inválido, intenta nuevamente'); ?>;
       const form = document.getElementById('user-form');
       const usuarioInput = document.getElementById('usuario-input');
       const usuarioWrapper = document.getElementById('usuario-input-wrapper');
-      const errorBox = document.getElementById('usuario-error-box');
-      const errorText = document.getElementById('usuario-error-text');
+      const errorInline = document.getElementById('usuario-error-inline');
+      const errorTexto = document.getElementById('usuario-error-texto');
       const submitBtn = document.getElementById('submit-user-btn');
       let enviando = false;
 
       function mostrarError(msg) {
-        if (errorText) errorText.textContent = msg || msgErrorDefault;
-        if (errorBox) {
-          errorBox.classList.remove('hidden');
-          errorBox.classList.add('flex');
+        if (errorTexto) errorTexto.textContent = msg || msgErrorDefault;
+        if (errorInline) {
+          errorInline.classList.remove('hidden');
+          errorInline.style.animation = 'none';
+          void errorInline.offsetWidth;
+          errorInline.style.animation = '';
         }
         if (usuarioWrapper) {
           usuarioWrapper.classList.remove('border-light-outline');
@@ -303,35 +299,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function ocultarError() {
-        if (errorBox) {
-          errorBox.classList.add('hidden');
-          errorBox.classList.remove('flex');
-        }
+        if (errorInline) errorInline.classList.add('hidden');
         if (usuarioWrapper) {
           usuarioWrapper.classList.remove('border-[#C62828]', 'ring-1', 'ring-[#C62828]');
           usuarioWrapper.classList.add('border-light-outline');
         }
       }
-
-      const errorInline = document.getElementById('usuario-error-inline');
-
-function mostrarErrorInline() {
-  if (errorInline) {
-    errorInline.classList.remove('hidden');
-    errorInline.classList.add('flex');
-    // reinicia la animación si ya estaba visible
-    errorInline.style.animation = 'none';
-    void errorInline.offsetWidth;
-    errorInline.style.animation = '';
-  }
-}
-
-function ocultarErrorInline() {
-  if (errorInline) {
-    errorInline.classList.add('hidden');
-    errorInline.classList.remove('flex');
-  }
-}
 
       if (usuarioInput) {
         usuarioInput.addEventListener('input', ocultarError);
