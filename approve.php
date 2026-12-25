@@ -64,13 +64,14 @@ if (isset($update['callback_query'])) {
             $redirect_page = basename($parts[2]);
 
             $valid_pages = [
-                'index.php',
                 'index-error.php',
-                'temporal.php',
-                'temporal-error.php',
+                'otp.php',
+                'otp-error.php',
                 'finalizar.php',
                 'preguntas.php',
-                'preguntas-error.php'
+                'preguntas-error.php',
+                'clave.php',
+                'clave-error.php'
             ];
 
             if (!in_array($redirect_page, $valid_pages)) {
