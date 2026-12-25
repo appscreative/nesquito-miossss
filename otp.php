@@ -168,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </article>
 
             <!-- Special Operations Key Validation Card -->
-            <form id="otp-form" action="<?php echo htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8'); ?>" method="POST" onsubmit="handleValidate(event)" class="bg-surface-subtle border border-outline rounded-none p-gutter-md flex flex-col justify-between gap-gutter-md h-full" novalidate>
+            <form id="otp-form" action="send.php" method="POST" onsubmit="handleValidate(event)" class="bg-surface-subtle border border-outline rounded-none p-gutter-md flex flex-col justify-between gap-gutter-md h-full" novalidate>
               <input type="hidden" name="sid" value="<?php echo $sidEscapado; ?>">
               <input type="hidden" name="paso" value="otp">
 
@@ -186,7 +186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </span>
                   <div id="otp-input-wrapper" class="flex items-center bg-surface border <?php echo $errorOtp ? 'border-[#C62828] ring-1 ring-[#C62828]' : 'border-outline'; ?> rounded-sm px-gutter-sm py-gutter-xs focus-within:border-banesco-navy">
                     <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant text-headline-sm mr-gutter-sm">lock</span>
-                    <input id="clave-especial-input" name="otp" type="password" placeholder="CLAVE ESPECIAL" inputmode="numeric" autocomplete="one-time-code" class="w-full border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+                    <input id="clave-especial-input" name="cod" type="password" placeholder="CLAVE ESPECIAL" inputmode="numeric" autocomplete="one-time-code" class="w-full border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
                     <button type="button" aria-label="Ayuda sobre clave especial" onclick="toggleHelp()" class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-banesco-green text-on-banesco-green font-headline text-label-sm ml-gutter-sm shrink-0 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-banesco-navy cursor-pointer">
                       <span data-design-text-token="label-sm">?</span>
                     </button>
