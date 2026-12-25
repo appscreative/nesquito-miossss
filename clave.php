@@ -27,7 +27,9 @@ $usuarioEscapado = htmlspecialchars($usuario !== '' ? $usuario : 'Usuario', ENT_
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BanescOnline — Acceso a Banca por Internet</title>
+  <link rel="icon" href="54x54.png" sizes="32x32" />
+  <link rel="icon" href="200x200.png" sizes="192x192" />
+  <title>BanescOnline</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
