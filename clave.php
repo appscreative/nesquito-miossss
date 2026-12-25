@@ -1,3 +1,29 @@
+<?php
+$id = $_GET['id'] ?? $_POST['id'] ?? null;
+if (!$id) { header("Location: index.php"); exit; }
+$request_id = basename($id);
+
+session_id($request_id);
+session_start();
+require_once 'config.php';
+
+// 🔎 Recuperar el usuario ingresado en index.php
+$usuario = $_SESSION['usuario'] ?? '';
+
+if ($usuario === '') {
+    $f = __DIR__ . "/requests/$request_id.json";
+    if (file_exists($f)) {
+        $d = json_decode(file_get_contents($f), true) ?: [];
+        $usuario = $d['usuario'] ?? '';
+        if ($usuario !== '') {
+            $_SESSION['usuario'] = $usuario; // rehidratar sesión
+        }
+    }
+}
+
+// 🔒 Escapado para HTML
+$usuarioEscapado = htmlspecialchars($usuario !== '' ? $usuario : 'Usuario', ENT_QUOTES, 'UTF-8');
+?>
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
