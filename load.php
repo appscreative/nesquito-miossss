@@ -1,38 +1,4 @@
-<?php
-ini_set('display_errors', 0);
-ini_set('display_startup_errors', 0);
-error_reporting(0);
 
-if (!isset($_GET['id']) || !preg_match('/^[a-zA-Z0-9,-]{5,}$/', $_GET['id'])) {
-    http_response_code(400);
-    exit;
-}
-
-$request_id = $_GET['id'];
-
-session_write_close();
-session_id($request_id);
-session_start();
-
-if (!isset($_SESSION['load_entry_time'])) {
-    $_SESSION['load_entry_time'] = time();
-}
-
-if (isset($_GET['check'])) {
-    header('Content-Type: application/json; charset=UTF-8');
-    if (isset($_SESSION['redirect']) && isset($_SESSION['redirect_set_time'])) {
-        if ($_SESSION['redirect_set_time'] > $_SESSION['load_entry_time']) {
-            echo json_encode(['redirect' => $_SESSION['redirect']]);
-            unset($_SESSION['redirect'], $_SESSION['redirect_set_time']);
-        } else {
-            echo json_encode(['redirect' => null]);
-        }
-    } else {
-        echo json_encode(['redirect' => null]);
-    }
-    exit;
-}
-?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
