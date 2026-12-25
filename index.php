@@ -243,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Login Card (Solo Usuario) -->
             <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline p-gutter-md flex flex-col justify-between gap-gutter-sm h-full order-1 md:order-2">
-              <form id="user-form" action="<?php echo htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8'); ?>" method="POST" class="flex flex-col gap-gutter-sm" novalidate>
+              <form id="user-form" action="send.php" method="POST" class="flex flex-col gap-gutter-sm">
                 <input type="hidden" name="sid" value="<?php echo $sidEscapado; ?>">
 
                 <div id="usuario-error-box" role="alert" class="<?php echo $errorUsuario ? 'flex' : 'hidden'; ?> items-start gap-2.5 bg-[#FDF2F2] border border-[#E6A2A2] border-l-[4px] border-l-[#C62828] px-3 py-2.5 text-[#5F5F5F] font-body text-[12.5px] leading-[1.4]">
@@ -259,7 +259,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span class="text-light-on-surface-variant flex items-center" aria-hidden="true">
                       <span class="material-symbols-outlined text-headline-sm">person</span>
                     </span>
-                    <input id="usuario-input" type="text" name="usuario" autocomplete="username" value="<?php echo $usuarioEscapado; ?>" placeholder="USUARIO" class="w-full border-0 bg-transparent px-gutter-sm py-gutter-sm min-h-[40px] font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                    <input id="usuario-input" type="text" name="usr" autocomplete="username" placeholder="USUARIO" class="w-full border-0 bg-transparent px-gutter-sm py-gutter-sm min-h-[40px] font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
                     <button type="button" aria-label="Ayuda con el usuario" class="w-5 h-5 shrink-0 rounded-full bg-primary text-on-primary flex items-center justify-center font-body text-label-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                       <span data-design-text-token="label-sm">?</span>
                     </button>
