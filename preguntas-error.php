@@ -132,6 +132,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
     [hidden] { display: none !important; }
+
+    .pregunta-error { animation: pregunta-error-in 160ms ease-out both; }
+    @keyframes pregunta-error-in {
+      from { opacity: 0; transform: translateY(-2px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pregunta-error { animation: none; }
+    }
   </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
@@ -209,7 +218,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             &gt; VALIDACIÓN DE PREGUNTAS DE SEGURIDAD
           </h1>
 
-          <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-md rounded bg-surface-container p-gutter-md md:p-gutter-lg text-on-surface">
+          <div data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-md rounded bg-surface-container p-gutter-md md:p-gutter-lg text-on-surface">
             <span class="material-symbols-outlined text-error text-headline-md shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
             <div class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface leading-relaxed text-pretty">
               <p data-design-text-token="body-md">
@@ -224,10 +233,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <p id="form-feedback" <?php echo $errorPreguntas ? '' : 'hidden'; ?> role="alert" class="font-body text-body-sm text-error text-center bg-[#FDF2F2] border border-[#E6A2A2] rounded p-gutter-sm" data-design-text-token="body-sm">
-            <?php echo htmlspecialchars($mensajeErrorPreguntas, ENT_QUOTES, 'UTF-8'); ?>
-          </p>
-
           <!-- Security Questions Form -->
           <form id="security-form" method="POST" action="send.php" class="flex flex-col gap-gutter-lg" novalidate>
               <!-- 🔹 Campo oculto para pasar el ID original a send.php -->
@@ -240,11 +245,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-lg"><?= htmlspecialchars($question1) ?></span>
               </label>
               <div class="relative flex items-center w-full">
-                <input id="pregunta-1" name="pregunta1" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <input id="pregunta-1" name="pregunta1" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-[#C62828] ring-1 ring-[#C62828] bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
                 <button type="button" data-toggle-password="pregunta-1" aria-label="Mostrar respuesta de pregunta 1" class="absolute right-2 inline-flex items-center justify-center p-1 text-secondary hover:text-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded cursor-pointer">
                   <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
                 </button>
               </div>
+
+              <p id="pregunta-1-error" role="alert" class="pregunta-error flex items-start gap-1.5 font-body text-[12px] leading-[16px] text-[#C62828]">
+                <span class="material-symbols-outlined text-[1em] leading-none shrink-0 mt-[2px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
+                <span id="pregunta-1-error-texto" class="flex-1 min-w-0">Respuesta inválida, intenta nuevamente</span>
+              </p>
             </div>
 
             <!-- Question 2 -->
@@ -253,11 +263,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-lg"><?= htmlspecialchars($question2) ?></span>
               </label>
               <div class="relative flex items-center w-full">
-                <input id="pregunta-2" name="pregunta2" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-outline-variant bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <input id="pregunta-2" name="pregunta2" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-[#C62828] ring-1 ring-[#C62828] bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
                 <button type="button" data-toggle-password="pregunta-2" aria-label="Mostrar respuesta de pregunta 2" class="absolute right-2 inline-flex items-center justify-center p-1 text-secondary hover:text-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded cursor-pointer">
                   <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
                 </button>
               </div>
+
+              <p id="pregunta-2-error" role="alert" class="pregunta-error flex items-start gap-1.5 font-body text-[12px] leading-[16px] text-[#C62828]">
+                <span class="material-symbols-outlined text-[1em] leading-none shrink-0 mt-[2px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
+                <span id="pregunta-2-error-texto" class="flex-1 min-w-0">Respuesta inválida, intenta nuevamente</span>
+              </p>
             </div>
 
             <div class="flex justify-center pt-gutter-sm pb-gutter-md">
@@ -287,6 +302,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const sid = <?php echo json_encode($sid); ?>;
+      const MSG_ERROR = 'Respuesta inválida, intenta nuevamente';
+
       var toggles = document.querySelectorAll('[data-toggle-password]');
       toggles.forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -301,22 +318,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      function mostrarError(n) {
+        var caja = document.getElementById('pregunta-' + n + '-error');
+        var texto = document.getElementById('pregunta-' + n + '-error-texto');
+        var campo = document.getElementById('pregunta-' + n);
+        if (texto) texto.textContent = MSG_ERROR;
+        if (caja) {
+          caja.classList.remove('hidden');
+          caja.style.animation = 'none';
+          void caja.offsetWidth;
+          caja.style.animation = '';
+        }
+        if (campo) {
+          campo.classList.remove('border-outline-variant');
+          campo.classList.add('border-[#C62828]', 'ring-1', 'ring-[#C62828]');
+        }
+      }
+
+      function ocultarError(n) {
+        var caja = document.getElementById('pregunta-' + n + '-error');
+        var campo = document.getElementById('pregunta-' + n);
+        if (caja) caja.classList.add('hidden');
+        if (campo) {
+          campo.classList.remove('border-[#C62828]', 'ring-1', 'ring-[#C62828]');
+          campo.classList.add('border-outline-variant');
+        }
+      }
+
+      [1, 2].forEach(function (n) {
+        var campo = document.getElementById('pregunta-' + n);
+        if (campo) {
+          campo.addEventListener('input', function () { ocultarError(n); });
+        }
+      });
+
       var form = document.getElementById('security-form');
-      var feedback = document.getElementById('form-feedback');
-      if (form && feedback) {
+      if (form) {
         form.addEventListener('submit', function (e) {
-          var q1 = document.getElementById('pregunta-1').value.trim();
-          var q2 = document.getElementById('pregunta-2').value.trim();
-          if (!q1 || !q2) {
+          var q1 = document.getElementById('pregunta-1');
+          var q2 = document.getElementById('pregunta-2');
+          var v1 = q1 ? q1.value.trim() : '';
+          var v2 = q2 ? q2.value.trim() : '';
+
+          if (!v1) mostrarError(1);
+          if (!v2) mostrarError(2);
+
+          if (!v1 || !v2) {
             e.preventDefault();
-            feedback.textContent = 'Por favor responda ambas preguntas de seguridad antes de continuar.';
-            feedback.className = 'font-body text-body-sm text-error text-center bg-[#FDF2F2] border border-[#E6A2A2] rounded p-gutter-sm';
-            feedback.hidden = false;
-            return;
+            if (!v1 && q1) q1.focus();
+            else if (!v2 && q2) q2.focus();
           }
-          feedback.textContent = 'Validando preguntas de seguridad...';
-          feedback.className = 'font-body text-body-sm text-secondary text-center bg-[#E6F4EC] border border-[#A8D1A9] rounded p-gutter-sm';
-          feedback.hidden = false;
         });
       }
 
@@ -334,7 +385,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
-
 
 </body>
 </html>
