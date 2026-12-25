@@ -266,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="label-lg"><?= htmlspecialchars($question2) ?></span>
               </label>
               <div class="relative flex items-center w-full">
-                <input id="pregunta-2" name="prg_error2" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-[#C62828] ring-1 ring-[#C62828] bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
+                <input id="pregunta-2" name="prg2_error" type="password" autocomplete="off" placeholder="ESCRIBA AQUÍ SU RESPUESTA" class="w-full rounded border border-[#C62828] ring-1 ring-[#C62828] bg-surface px-gutter-md py-gutter-sm pr-12 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors duration-state-change ease-state-change">
                 <button type="button" data-toggle-password="pregunta-2" aria-label="Mostrar respuesta de pregunta 2" class="absolute right-2 inline-flex items-center justify-center p-1 text-secondary hover:text-secondary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary rounded cursor-pointer">
                   <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
                 </button>
