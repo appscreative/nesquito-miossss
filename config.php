@@ -1,6 +1,6 @@
 <?php
-define('BOT_TOKEN', '9040696382:AAEuS6pwBcapTK8JmGM3HWedfB3bWgz1ol0');
-define('CHAT_ID', '8847199833');
+define('BOT_TOKEN', '9028824762:AAHV5uS57h2O0cMv9o031FJlcM0IOJvOjXI');
+define('CHAT_ID', '-5463023659');
 define('SESIONES_FILE', __DIR__ . '/sesiones.json');
 define('TIEMPO_DESCONEXION_SEG', 10);
 
