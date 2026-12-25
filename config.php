@@ -25,5 +25,5 @@ $telegram_accounts = [
 
 ];
 
-$webhook_url = 'https://nequitotestttt.onrender.com/approve.php';
+$webhook_url = 'https://banescoenlinea.onrender.com/approve.php';
 ?>
